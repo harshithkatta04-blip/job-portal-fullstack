@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import api from '../services/api'
+import api, { getErrorMessage } from '../services/api'
 
 function EmployerCompanyPage() {
   const [company, setCompany] = useState(null)
@@ -40,8 +40,10 @@ function EmployerCompanyPage() {
       } catch (requestError) {
         if (!ignore) {
           setError(
-            requestError.response?.data?.message ??
+            getErrorMessage(
+              requestError,
               'Unable to load your company. Please try again.',
+            ),
           )
         }
       } finally {
@@ -85,8 +87,10 @@ function EmployerCompanyPage() {
       setMessage('Company profile saved successfully.')
     } catch (requestError) {
       setError(
-        requestError.response?.data?.message ??
+        getErrorMessage(
+          requestError,
           'Unable to save your company profile. Please try again.',
+        ),
       )
     } finally {
       setIsSaving(false)
@@ -128,8 +132,10 @@ function EmployerCompanyPage() {
       )
     } catch (requestError) {
       setError(
-        requestError.response?.data?.message ??
+        getErrorMessage(
+          requestError,
           `Unable to ${action} your company. Please try again.`,
+        ),
       )
     } finally {
       setIsUpdatingStatus(false)

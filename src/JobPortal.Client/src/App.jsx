@@ -8,6 +8,8 @@ import JobsPage from './pages/JobsPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import JobDetailsPage from './pages/JobDetailsPage'
+import CandidateProfilePage from './pages/CandidateProfilePage'
+import CandidateApplicationsPage from './pages/CandidateApplicationsPage'
 import './App.css'
 
 function App() {
@@ -27,6 +29,24 @@ function App() {
           element={
             <ProtectedRoute allowedRole="Candidate">
               <CandidateDashboardPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/candidate/profile"
+          element={
+            <ProtectedRoute allowedRole="Candidate">
+              <CandidateProfilePage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/candidate/applications"
+          element={
+            <ProtectedRoute allowedRole="Candidate">
+              <CandidateApplicationsPage />
             </ProtectedRoute>
           }
         />

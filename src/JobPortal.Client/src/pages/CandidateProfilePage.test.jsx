@@ -13,12 +13,17 @@ import {
 import api from '../services/api'
 import CandidateProfilePage from './CandidateProfilePage'
 
-vi.mock('../services/api', () => ({
-  default: {
-    get: vi.fn(),
-    put: vi.fn(),
-  },
-}))
+vi.mock('../services/api', async (importOriginal) => {
+  const actual = await importOriginal()
+
+  return {
+    ...actual,
+    default: {
+      get: vi.fn(),
+      put: vi.fn(),
+    },
+  }
+})
 
 describe('CandidateProfilePage', () => {
   beforeEach(() => {
@@ -177,4 +182,86 @@ describe('CandidateProfilePage', () => {
       },
     )
   })
+
+  it('displays API validation errors when saving fails', async () => {
+  api.get
+    .mockResolvedValueOnce({
+      data: [
+        {
+          skillId: 1,
+          name: 'C#',
+        },
+      ],
+    })
+    .mockRejectedValueOnce({
+      response: {
+        status: 404,
+        data: {
+          message: 'Candidate profile was not found.',
+        },
+      },
+    })
+
+  api.put.mockRejectedValueOnce({
+    response: {
+      status: 400,
+      data: {
+        errors: {
+          ResumeUrl: [
+            'The ResumeUrl field is not a valid URL.',
+          ],
+        },
+      },
+    },
+  })
+
+  render(<CandidateProfilePage />)
+
+  await screen.findByRole('heading', {
+    name: 'Candidate Profile',
+  })
+
+  fireEvent.change(
+    screen.getByLabelText('Location'),
+    {
+      target: {
+        value: 'Hyderabad',
+      },
+    },
+  )
+
+  fireEvent.change(
+    screen.getByLabelText('Education'),
+    {
+      target: {
+        value: 'B.Tech CSE',
+      },
+    },
+  )
+
+  fireEvent.change(
+    screen.getByLabelText('Resume URL'),
+    {
+      target: {
+        value: 'https://example.com/resume.pdf',
+      },
+    },
+  )
+
+  fireEvent.click(
+    screen.getByRole('checkbox', { name: 'C#' }),
+  )
+
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: 'Save profile',
+    }),
+  )
+
+  expect(
+    await screen.findByRole('alert'),
+  ).toHaveTextContent(
+    'The ResumeUrl field is not a valid URL.',
+  )
+})
 })

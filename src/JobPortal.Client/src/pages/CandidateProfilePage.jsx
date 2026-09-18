@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import api from '../services/api'
+import api, { getErrorMessage } from '../services/api'
 
 const emptyForm = {
   phoneNumber: '',
@@ -58,8 +58,10 @@ function CandidateProfilePage() {
       } catch (requestError) {
         if (!ignore) {
           setError(
-            requestError.response?.data?.message ??
+            getErrorMessage(
+              requestError,
               'Unable to load your profile. Please try again.',
+            ),
           )
         }
       } finally {
@@ -94,8 +96,8 @@ function CandidateProfilePage() {
       skillIds: isChecked
         ? [...currentData.skillIds, skillId]
         : currentData.skillIds.filter(
-            (selectedSkillId) => selectedSkillId !== skillId,
-          ),
+          (selectedSkillId) => selectedSkillId !== skillId,
+        ),
     }))
   }
 
@@ -130,8 +132,10 @@ function CandidateProfilePage() {
       setMessage('Profile saved successfully.')
     } catch (requestError) {
       setError(
-        requestError.response?.data?.message ??
+        getErrorMessage(
+          requestError,
           'Unable to save your profile. Please try again.',
+        ),
       )
     } finally {
       setIsSaving(false)

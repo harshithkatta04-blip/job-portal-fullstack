@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import api from '../services/api'
+import api, { getErrorMessage } from '../services/api'
 
 const pageSize = 10
 
@@ -47,8 +47,10 @@ function CandidateApplicationsPage() {
       } catch (requestError) {
         if (!ignore) {
           setError(
-            requestError.response?.data?.message ??
+            getErrorMessage(
+              requestError,
               'Unable to load your applications. Please try again.',
+            ),
           )
         }
       } finally {
@@ -95,8 +97,10 @@ function CandidateApplicationsPage() {
       setMessage('Application withdrawn successfully.')
     } catch (requestError) {
       setError(
-        requestError.response?.data?.message ??
+        getErrorMessage(
+          requestError,
           'Unable to withdraw the application. Please try again.',
+        ),
       )
     } finally {
       setWithdrawingId(null)

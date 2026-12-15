@@ -10,6 +10,7 @@ import RegisterPage from './pages/RegisterPage'
 import JobDetailsPage from './pages/JobDetailsPage'
 import CandidateProfilePage from './pages/CandidateProfilePage'
 import CandidateApplicationsPage from './pages/CandidateApplicationsPage'
+import EmployerCompanyPage from './pages/EmployerCompanyPage'
 import './App.css'
 
 function App() {
@@ -56,6 +57,15 @@ function App() {
           element={
             <ProtectedRoute allowedRole="Employer">
               <EmployerDashboardPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/employer/company"
+          element={
+            <ProtectedRoute allowedRole="Employer">
+              <EmployerCompanyPage />
             </ProtectedRoute>
           }
         />

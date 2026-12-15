@@ -211,8 +211,8 @@ namespace JobPortal.Api.Data.Migrations
 
                     b.Property<string>("JobType")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<string>("Location")
                         .IsRequired()
